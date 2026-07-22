@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Programming for AI/ML — 5-Day Crash Course | MIDC Lab, NIT Agartala</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F6F8FD;
+    --surface:#FFFFFF;
+    --surface-alt:#F0F3FC;
+    --border: rgba(18,26,52,.09);
+    --ink:#121A34;
+    --muted:#5B6478;
+    --indigo:#4F46E5;
+    --indigo-2:#7C6CF0;
+    --blue:#3B82F6;
+    --grad: linear-gradient(90deg,#6D5EF0 0%, #3B82F6 100%);
+    --grad-soft: linear-gradient(135deg, rgba(109,94,240,.12), rgba(59,130,246,.12));
+    --navy:#0E1630;
+    --navy-soft:#141E3C;
+    --navy-line: rgba(255,255,255,.10);
+    --pink-bg:#FDECF5; --pink-text:#DB2777;
+    --green:#16A34A;
+    --gold:#F2B807;
+    --radius:16px;
+    --shadow-sm: 0 2px 10px rgba(18,26,52,.06);
+    --shadow-md: 0 18px 40px -20px rgba(18,26,52,.25);
+    --shadow-lg: 0 30px 80px -30px rgba(14,22,48,.35);
+    --display:'Plus Jakarta Sans', sans-serif;
+    --body:'Inter', sans-serif;
+    --mono:'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family: var(--body);
+    background: var(--bg);
+    color: var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      linear-gradient(rgba(79,70,229,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(79,70,229,.05) 1px, transparent 1px);
+    background-size: 46px 46px;
+  }
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+  .wrap{ max-width:1200px; margin:0 auto; padding:0 32px; }
+  section{ padding:104px 0; }
+  h1,h2,h3{ font-family: var(--display); color: var(--ink); letter-spacing:-0.02em; }
+  :focus-visible{ outline:2px solid var(--indigo); outline-offset:3px; border-radius:4px; }
+
+  .eyebrow{
+    font-family: var(--mono); font-size:12px; font-weight:600; letter-spacing:.06em;
+    color: var(--indigo); text-transform:uppercase;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .eyebrow .sq{ width:6px; height:6px; background: var(--indigo); border-radius:2px; display:inline-block; }
+
+  /* reveal-on-scroll */
+  .reveal{ opacity:0; transform: translateY(22px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in{ opacity:1; transform:none; }
+  .reveal-stagger > *{ opacity:0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal-stagger.in > *{ opacity:1; transform:none; }
+  .reveal-stagger.in > *:nth-child(1){ transition-delay:.02s; }
+  .reveal-stagger.in > *:nth-child(2){ transition-delay:.09s; }
+  .reveal-stagger.in > *:nth-child(3){ transition-delay:.16s; }
+  .reveal-stagger.in > *:nth-child(4){ transition-delay:.23s; }
+  .reveal-stagger.in > *:nth-child(5){ transition-delay:.30s; }
+  .reveal-stagger.in > *:nth-child(6){ transition-delay:.37s; }
+  .reveal-stagger.in > *:nth-child(7){ transition-delay:.44s; }
+
+  /* ===== NAV ===== */
+  .navspace{ height:104px; }
+  header{ position:fixed; top:18px; left:0; right:0; z-index:100; }
+  .nav-pill{
+    max-width:1200px; margin:0 auto; padding:0 32px;
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    background: var(--navy); border-radius:20px; padding:12px 20px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--navy-line);
+    transition: padding .25s ease, box-shadow .25s ease;
+  }
+  header.scrolled .nav-inner{ padding:9px 20px; box-shadow: var(--shadow-lg); }
+  .brand{ display:flex; align-items:center; gap:11px; }
+  .brand .logo{
+    width:34px; height:34px; border-radius:9px; display:flex; align-items:center; justify-content:center;
+    background: var(--grad); font-family: var(--mono); font-weight:700; color:#fff; font-size:13px; flex:none;
+  }
+  .brand .name{ font-family: var(--display); font-weight:700; font-size:14.5px; color:#fff; line-height:1.25; }
+  .brand .sub{ font-family: var(--mono); font-size:10px; letter-spacing:.06em; color: rgba(255,255,255,.5); }
+  .navlinks{ display:flex; align-items:center; gap:30px; }
+  .navlinks a:not(.cta){ font-family: var(--body); font-weight:500; font-size:14px; color: rgba(255,255,255,.75); transition: color .15s ease; }
+  .navlinks a:not(.cta):hover{ color:#fff; }
+  .cta{
+    font-family: var(--body); font-weight:600; font-size:13.5px; color:#fff;
+    background: var(--grad); padding:10px 18px; border-radius:10px;
+    display:inline-flex; align-items:center; gap:7px;
+    box-shadow: 0 8px 20px -8px rgba(79,70,229,.7);
+    transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+    background-size:160% 160%;
+  }
+  .cta:hover{ transform: translateY(-1px); box-shadow: 0 12px 26px -8px rgba(79,70,229,.8); filter:brightness(1.06); }
+  .cta svg{ width:14px; height:14px; transition: transform .18s ease; }
+  .cta:hover svg{ transform: translateX(3px); }
+
+  /* ===== HERO ===== */
+  .hero{ padding-top:56px; padding-bottom:0; overflow:visible; }
+  .hero-grid{ display:grid; grid-template-columns:1.05fr .95fr; gap:60px; align-items:center; }
+  .badges{ display:flex; gap:10px; margin-bottom:26px; flex-wrap:wrap; }
+  .badge{
+    font-family: var(--mono); font-size:12px; font-weight:600; padding:7px 14px; border-radius:999px;
+    display:inline-flex; align-items:center; gap:7px;
+  }
+  .badge.pink{ background: var(--pink-bg); color: var(--pink-text); }
+  .badge.ghost{ background: var(--surface); color: var(--muted); border:1px solid var(--border); }
+  .badge .dot{ width:6px; height:6px; border-radius:50%; background: var(--green); }
+
+  .hero h1{ font-size: clamp(38px,4.6vw,58px); line-height:1.08; font-weight:800; }
+  .hero h1 .grad{
+    background: var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero .lede{ margin-top:22px; font-size:17px; color: var(--muted); max-width:540px; }
+  .hero .lede code{ font-family: var(--mono); background: var(--surface-alt); padding:2px 6px; border-radius:5px; font-size:14.5px; }
+
+  .hero-actions{ display:flex; align-items:center; gap:24px; margin-top:32px; flex-wrap:wrap; }
+  .btn-primary{
+    font-family: var(--body); font-weight:600; font-size:15px; color:#fff;
+    background: var(--grad); padding:15px 26px; border-radius:12px;
+    display:inline-flex; align-items:center; gap:9px;
+    box-shadow: 0 14px 30px -12px rgba(79,70,229,.55);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .btn-primary:hover{ transform: translateY(-2px); box-shadow: 0 18px 36px -12px rgba(79,70,229,.65); }
+  .btn-primary svg{ width:16px; height:16px; transition: transform .18s ease; }
+  .btn-primary:hover svg{ transform: translateX(4px); }
+  .link-underline{ font-weight:600; font-size:14.5px; color: var(--ink); border-bottom:1.5px solid var(--border); padding-bottom:2px; transition: border-color .15s ease, color .15s ease; }
+  .link-underline:hover{ border-color: var(--indigo); color: var(--indigo); }
+
+  .meta-row{ display:flex; gap:28px; margin-top:44px; flex-wrap:wrap; }
+  .meta-item{ display:flex; align-items:flex-start; gap:10px; }
+  .meta-item .ic{ width:34px; height:34px; border-radius:9px; background: var(--surface-alt); display:flex; align-items:center; justify-content:center; flex:none; color: var(--indigo); }
+  .meta-item .ic svg{ width:16px; height:16px; }
+  .meta-item .t1{ font-weight:700; font-size:14px; }
+  .meta-item .t2{ font-size:12.5px; color: var(--muted); }
+
+  /* hero visual */
+  .hero-visual{ position:relative; }
+  .blob{
+    position:absolute; width:420px; height:420px; border-radius:50%;
+    background: radial-gradient(circle, rgba(109,94,240,.28), rgba(59,130,246,0) 70%);
+    top:-60px; right:-60px; z-index:0; filter:blur(6px);
+    animation: drift 9s ease-in-out infinite;
+  }
+  @keyframes drift{ 0%,100%{ transform: translate(0,0);} 50%{ transform: translate(-14px,16px);} }
+
+  .terminal{
+    position:relative; z-index:1;
+    background: var(--navy); border-radius:18px; overflow:hidden;
+    box-shadow: var(--shadow-lg);
+    animation: floaty 6s ease-in-out infinite;
+  }
+  @keyframes floaty{ 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(-10px);} }
+  .term-bar{ display:flex; align-items:center; gap:8px; padding:14px 18px; border-bottom:1px solid var(--navy-line); }
+  .term-bar .d{ width:10px; height:10px; border-radius:50%; }
+  .term-bar .r{ background:#FF5F57; } .term-bar .y{ background:#FEBC2E; } .term-bar .g{ background:#28C840; }
+  .term-bar .title{ margin-left:8px; font-family: var(--mono); font-size:12px; color: rgba(255,255,255,.5); }
+  .term-body{ font-family: var(--mono); font-size:13.5px; line-height:1.85; padding:22px 22px 26px; min-height:300px; color:#D7E3F5; }
+  .term-body .cm{ color: rgba(215,227,245,.4); }
+  .term-body .c1{ color:#8FB8EA; }
+  .term-body .c2{ color:#F2C94C; }
+  .term-body .c3{ color:#4ADE80; }
+  .cursor{ display:inline-block; width:8px; height:15px; background:#4ADE80; vertical-align:-3px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  .float-card{
+    position:absolute; left:-24px; bottom:-26px; z-index:2;
+    background: var(--surface); border-radius:14px; padding:14px 18px;
+    box-shadow: var(--shadow-md); display:flex; align-items:center; gap:12px;
+    animation: floaty2 5s ease-in-out infinite;
+    max-width:250px;
+  }
+  @keyframes floaty2{ 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(8px);} }
+  .float-card .ic{ width:36px; height:36px; border-radius:10px; background: var(--pink-bg); display:flex; align-items:center; justify-content:center; flex:none; }
+  .float-card .ic svg{ width:17px; height:17px; color: var(--pink-text); }
+  .float-card .txt{ font-size:13px; font-weight:600; line-height:1.3; }
+
+  .float-tag{
+    position:absolute; top:-16px; right:18px; z-index:2;
+    background: var(--navy); color:#fff; font-family: var(--mono); font-size:11.5px; font-weight:600;
+    padding:8px 14px; border-radius:999px; box-shadow: var(--shadow-sm);
+    display:flex; align-items:center; gap:6px;
+  }
+  .float-tag .dot{ width:6px; height:6px; border-radius:50%; background: var(--gold); }
+
+  /* ===== TICKER ===== */
+  .ticker-wrap{ margin-top:74px; background: var(--navy); overflow:hidden; padding:13px 0; }
+  .ticker-track{ display:flex; gap:40px; white-space:nowrap; animation: scroll-left 26s linear infinite; width:max-content; }
+  .ticker-track span{ font-family: var(--mono); font-size:13px; color: rgba(255,255,255,.82); display:flex; align-items:center; gap:10px; }
+  .ticker-track b{ color: var(--gold); }
+  @keyframes scroll-left{ from{ transform: translateX(0);} to{ transform: translateX(-50%);} }
+  @media (prefers-reduced-motion: reduce){ .ticker-track{ animation:none; } }
+
+  /* ===== SECTION HEAD ===== */
+  .section-head{ max-width:620px; margin:0 auto 50px; text-align:center; }
+  .section-head h2{ font-size: clamp(28px,3.2vw,38px); margin-top:14px; font-weight:800; }
+  .section-head p{ margin-top:14px; color: var(--muted); font-size:16px; }
+  .section-head.left{ text-align:left; margin:0 0 44px; }
+
+  /* ===== WHY / OUTCOMES ===== */
+  .why-grid{ display:grid; grid-template-columns: repeat(4,1fr); gap:20px; }
+  .why-card{
+    background: var(--surface); border:1px solid var(--border); border-radius: var(--radius);
+    padding:26px 22px; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .why-card:hover{ transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: rgba(79,70,229,.25); }
+  .why-card .ic{ width:44px; height:44px; border-radius:12px; background: var(--grad-soft); display:flex; align-items:center; justify-content:center; color: var(--indigo); margin-bottom:16px; }
+  .why-card .ic svg{ width:20px; height:20px; }
+  .why-card h3{ font-size:16px; font-weight:700; }
+  .why-card p{ font-size:13.5px; color: var(--muted); margin-top:8px; }
+
+  /* ===== ABOUT ===== */
+  .about{ background: var(--surface-alt); }
+  .about-grid{ display:grid; grid-template-columns:1.1fr .9fr; gap:60px; align-items:center; }
+  .about p{ color: var(--muted); font-size:16px; margin-bottom:16px; }
+  .stat-grid{ display:grid; grid-template-columns: repeat(2,1fr); gap:14px; }
+  .stat{ background: var(--surface); border:1px solid var(--border); border-radius: var(--radius); padding:24px; transition: transform .2s ease, box-shadow .2s ease; }
+  .stat:hover{ transform: translateY(-4px); box-shadow: var(--shadow-sm); }
+  .stat .n{ font-family: var(--display); font-weight:800; font-size:25px; background: var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .stat .l{ font-family: var(--mono); font-size:11px; color: var(--muted); text-transform:uppercase; letter-spacing:.05em; margin-top:8px; }
+
+  /* ===== HIGHLIGHTS ===== */
+  .hl-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap:18px; }
+  .hl-card{
+    background: var(--surface); border:1px solid var(--border); border-radius: var(--radius); padding:26px;
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; position:relative; overflow:hidden;
+  }
+  .hl-card::before{ content:""; position:absolute; inset:0; background: var(--grad); opacity:0; transition:opacity .25s ease; }
+  .hl-card:hover{ transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: transparent; }
+  .hl-card:hover::before{ opacity:1; }
+  .hl-card > *{ position:relative; z-index:1; }
+  .hl-tag{ font-family: var(--mono); font-size:11px; font-weight:700; color: var(--indigo); background: var(--grad-soft); padding:5px 10px; border-radius:6px; display:inline-block; transition: background .25s ease, color .25s ease; }
+  .hl-card:hover .hl-tag{ background: rgba(255,255,255,.18); color:#fff; }
+  .hl-card h3{ font-size:16.5px; margin-top:15px; transition: color .25s ease; }
+  .hl-card:hover h3{ color:#fff; }
+  .hl-card p{ font-size:13.5px; color: var(--muted); margin-top:9px; transition: color .25s ease; }
+  .hl-card:hover p{ color: rgba(255,255,255,.85); }
+  .hl-card.project{ grid-column: span 3; background: var(--navy); border-color: var(--navy); }
+  .hl-card.project .hl-tag{ background: rgba(242,184,7,.16); color: var(--gold); }
+  .hl-card.project h3, .hl-card.project p{ color:#fff; }
+  .hl-card.project p{ color: rgba(255,255,255,.65); }
+
+  /* ===== SCHEDULE ===== */
+  .schedule{ background: var(--surface-alt); }
+  .days{ display:grid; grid-template-columns: repeat(5,1fr); gap:14px; }
+  .day{ background: var(--surface); border:1px solid var(--border); border-radius: var(--radius); padding:22px 16px; transition: transform .2s ease, box-shadow .2s ease; }
+  .day:hover{ transform: translateY(-5px); box-shadow: var(--shadow-md); }
+  .day .idx{ font-family: var(--mono); font-size:11px; font-weight:700; color:#fff; background: var(--grad); padding:4px 9px; border-radius:6px; }
+  .day .date{ font-family: var(--display); font-weight:800; font-size:19px; margin-top:14px; }
+  .day .dow{ font-size:12.5px; color: var(--muted); margin-top:2px; }
+  .day .time{ font-size:12px; color: var(--muted); margin-top:12px; border-top:1px dashed var(--border); padding-top:12px; font-family: var(--mono); }
+  .sched-foot{ margin-top:26px; display:flex; gap:26px; flex-wrap:wrap; justify-content:center; font-size:14px; color: var(--muted); }
+  .sched-foot b{ color: var(--ink); }
+
+  /* ===== ATTEND ===== */
+  .attend-grid{ display:grid; grid-template-columns:1.1fr .9fr; gap:50px; }
+  .aud-list{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .aud-item{ background: var(--surface); border:1px solid var(--border); border-radius:10px; padding:16px 18px; font-size:14.5px; font-weight:500; display:flex; align-items:center; gap:12px; transition: border-color .2s ease, transform .2s ease; }
+  .aud-item:hover{ border-color: var(--indigo); transform: translateX(3px); }
+  .aud-item .ic{ width:30px; height:30px; border-radius:8px; background: var(--grad-soft); display:flex; align-items:center; justify-content:center; color: var(--indigo); flex:none; }
+  .aud-item .ic svg{ width:15px; height:15px; }
+
+  .prereq-box{ background: var(--navy); color:#fff; border-radius: var(--radius); padding:32px; display:flex; flex-direction:column; gap:14px; justify-content:center; }
+  .prereq-box .eyebrow{ color: var(--gold); }
+  .prereq-box h3{ color:#fff; font-size:21px; margin-top:8px; }
+  .prereq-box p{ color: rgba(255,255,255,.65); font-size:14.5px; }
+  .prereq-box .check{ display:flex; align-items:center; gap:10px; font-size:14px; margin-top:4px; }
+  .prereq-box .check svg{ width:16px; height:16px; color: var(--green); flex:none; }
+
+  /* ===== FAQ ===== */
+  .faq{ max-width:800px; margin:0 auto; }
+  .faq-item{ border-bottom:1px solid var(--border); }
+  .faq-q{ display:flex; align-items:center; justify-content:space-between; padding:22px 4px; cursor:pointer; font-weight:700; font-size:15.5px; gap:20px; }
+  .faq-q svg{ width:18px; height:18px; flex:none; transition: transform .25s ease; color: var(--indigo); }
+  .faq-item.open .faq-q svg{ transform: rotate(45deg); }
+  .faq-a{ max-height:0; overflow:hidden; transition: max-height .3s ease; }
+  .faq-a p{ padding:0 4px 22px; color: var(--muted); font-size:14.5px; max-width:640px; }
+
+  /* ===== MENTORS / LED BY ===== */
+  .ledby{ background: var(--navy); color:#fff; }
+  .ledby .section-head h2{ color:#fff; }
+  .ledby .section-head p{ color: rgba(255,255,255,.6); }
+  .ledby .eyebrow{ color: var(--gold); }
+  .led-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap:20px; }
+  .led-card{ background: rgba(255,255,255,.04); border:1px solid var(--navy-line); border-radius: var(--radius); padding:26px; transition: transform .2s ease, background .2s ease; }
+  .led-card:hover{ transform: translateY(-5px); background: rgba(255,255,255,.07); }
+  .led-card .ic{ width:42px; height:42px; border-radius:11px; background: rgba(255,255,255,.08); display:flex; align-items:center; justify-content:center; color: var(--gold); margin-bottom:14px; }
+  .led-card .ic svg{ width:19px; height:19px; }
+  .led-card h3{ color:#fff; font-size:15.5px; }
+  .led-card p{ color: rgba(255,255,255,.6); font-size:13.5px; margin-top:8px; }
+
+  /* ===== REGISTER ===== */
+  .register{ text-align:center; }
+  .register-card{
+    background: var(--navy); border-radius:24px; padding:60px 40px; position:relative; overflow:hidden;
+  }
+  .register-card::before{
+    content:""; position:absolute; inset:0;
+    background: radial-gradient(600px 260px at 20% 0%, rgba(109,94,240,.35), transparent 60%),
+                radial-gradient(500px 260px at 90% 100%, rgba(59,130,246,.3), transparent 60%);
+  }
+  .register-card > *{ position:relative; z-index:1; }
+  .register-card h2{ color:#fff; font-size: clamp(26px,3.4vw,36px); }
+  .register-card p{ color: rgba(255,255,255,.65); margin-top:14px; max-width:520px; margin-left:auto; margin-right:auto; font-size:15.5px; }
+  .register-actions{ display:flex; gap:16px; justify-content:center; margin-top:30px; flex-wrap:wrap; }
+  .org-strip{ margin-top:40px; display:flex; gap:28px; justify-content:center; flex-wrap:wrap; font-family: var(--mono); font-size:12.5px; color: rgba(255,255,255,.55); }
+  .org-strip b{ color:#fff; }
+
+  /* ===== FOOTER ===== */
+  footer{ background: var(--navy); padding:34px 0; border-top:1px solid var(--navy-line); }
+  .foot-row{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+  .foot-row p{ font-family: var(--mono); font-size:12px; color: rgba(255,255,255,.5); }
+
+  @media (max-width: 980px){
+    .navlinks a:not(.cta){ display:none; }
+    .hero-grid{ grid-template-columns:1fr; }
+    .about-grid{ grid-template-columns:1fr; }
+    .attend-grid{ grid-template-columns:1fr; }
+    .why-grid{ grid-template-columns:1fr 1fr; }
+    .hl-grid{ grid-template-columns:1fr 1fr; }
+    .hl-card.project{ grid-column: span 2; }
+    .days{ grid-template-columns:1fr 1fr; }
+    .led-grid{ grid-template-columns:1fr; }
+    section{ padding:76px 0; }
+  }
+  @media (max-width:560px){
+    .why-grid, .hl-grid, .days, .aud-list{ grid-template-columns:1fr; }
+    .hl-card.project{ grid-column: span 1; }
+    .float-card{ display:none; }
+    .meta-row{ gap:18px; }
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="nav-pill">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="logo">&lt;/&gt;</span>
+        <span>
+          <span class="name">Python for AI/ML</span><br>
+          <span class="sub">MIDC LAB · NIT AGARTALA</span>
+        </span>
+      </a>
+      <div class="navlinks">
+        <a href="#highlights">Highlights</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#about">About</a>
+        <a href="#ledby">Mentors</a>
+        <a href="#register" class="cta">Register Interest
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="navspace"></div>
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="reveal in">
+      <div class="badges">
+        <span class="badge pink">🚀 5-Day Crash Course</span>
+        <span class="badge ghost"><span class="dot"></span>Mode: Online</span>
+      </div>
+      <h1>Python Programming<br>for <span class="grad">AI &amp; Machine<br>Learning</span></h1>
+      <p class="lede">From your first <code>print()</code> to a live AI demo — a hands-on, beginner-friendly bootcamp covering Python, NumPy, Pandas, Matplotlib, Scikit-learn and a first taste of Deep Learning. Organized by MIDC Lab, Dept. of CSE, NIT Agartala.</p>
+
+      <div class="hero-actions">
+        <a href="#register" class="btn-primary">Register Interest
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#highlights" class="link-underline">See what you'll learn</a>
+      </div>
+
+      <div class="meta-row">
+        <div class="meta-item">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+          <span><span class="t1">22 – 26 Oct, 2026</span><br><span class="t2">Thu – Mon</span></span>
+        </div>
+        <div class="meta-item">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+          <span><span class="t1">11:00 AM – 2:00 PM</span><br><span class="t2">Daily, IST</span></span>
+        </div>
+        <div class="meta-item">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.1 7-11a7 7 0 10-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <span><span class="t1">Dept. of CSE</span><br><span class="t2">NIT Agartala</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal in">
+      <div class="blob" aria-hidden="true"></div>
+      <span class="float-tag"><span class="dot"></span>Limited Seats</span>
+      <div class="terminal">
+        <div class="term-bar">
+          <span class="d r"></span><span class="d y"></span><span class="d g"></span>
+          <span class="title">bootcamp.py</span>
+        </div>
+        <div class="term-body" id="termBody"></div>
+      </div>
+      <div class="float-card">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.1 2.7 2 6 2s6-.9 6-2v-5"/></svg></span>
+        <span class="txt">No prior experience<br>needed to join</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker-wrap">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="sq"></span>why join</span>
+      <h2>Built for people who've never trained a model</h2>
+      <p>Five focused days that take you from zero to a working AI/ML project — with real code, every day.</p>
+    </div>
+    <div class="why-grid reveal-stagger reveal">
+      <div class="why-card">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+        <h3>Write real Python code</h3>
+        <p>Daily hands-on labs, not just slides — you code alongside every session.</p>
+      </div>
+      <div class="why-card">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>
+        <h3>Work with real datasets</h3>
+        <p>Clean, process and visualize data with NumPy, Pandas and Matplotlib.</p>
+      </div>
+      <div class="why-card">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></span>
+        <h3>Understand ML fundamentals</h3>
+        <p>Train and evaluate your first models with Scikit-learn, and get a first look at deep learning.</p>
+      </div>
+      <div class="why-card">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="14" height="12" rx="2"/><path d="M16 11l6-3v10l-6-3"/></svg></span>
+        <h3>Ship a working demo</h3>
+        <p>Close the course with a live Robot Walk mini AI/ML project demonstration.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <span class="eyebrow"><span class="sq"></span>about the course</span>
+      <h2 style="font-size:clamp(26px,3vw,34px); margin-top:14px; font-weight:800;">A hands-on path into practical AI/ML</h2>
+      <p style="margin-top:20px;">This crash course is organized by the MIDC Lab (Machine Intelligence and Distributed Computing Lab), Department of Computer Science &amp; Engineering, National Institute of Technology Agartala.</p>
+      <p>Across five online sessions, you'll move through core Python, the data stack (NumPy, Pandas, Matplotlib), classical machine learning with Scikit-learn, and a hands-on introduction to deep learning with TensorFlow/PyTorch — closing with a live mini AI/ML project demonstration: a Robot Walk.</p>
+      <p>No prior Python or AI/ML background is expected. Every day includes guided, hands-on programming time.</p>
+    </div>
+    <div class="stat-grid reveal-stagger reveal">
+      <div class="stat"><div class="n">5</div><div class="l">Days of sessions</div></div>
+      <div class="stat"><div class="n">3 hrs</div><div class="l">Per day, 11 AM–2 PM</div></div>
+      <div class="stat"><div class="n">Online</div><div class="l">Mode of delivery</div></div>
+      <div class="stat"><div class="n">Robot Walk</div><div class="l">Closing mini project</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="highlights">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="sq"></span>course highlights</span>
+      <h2>What you'll actually build and run</h2>
+      <p>Every topic is paired with hands-on programming — not just theory.</p>
+    </div>
+    <div class="hl-grid reveal-stagger reveal">
+      <div class="hl-card">
+        <span class="hl-tag">FOUNDATIONS</span>
+        <h3>Python Programming Fundamentals</h3>
+        <p>Syntax, data structures, functions — the building blocks used throughout the course.</p>
+      </div>
+      <div class="hl-card">
+        <span class="hl-tag">DATA</span>
+        <h3>NumPy &amp; Pandas for Data Processing</h3>
+        <p>Arrays, dataframes, and cleaning real datasets ready for analysis and modeling.</p>
+      </div>
+      <div class="hl-card">
+        <span class="hl-tag">VISUALIZATION</span>
+        <h3>Data Visualization with Matplotlib</h3>
+        <p>Turning raw numbers into plots and charts that actually explain something.</p>
+      </div>
+      <div class="hl-card">
+        <span class="hl-tag">MACHINE LEARNING</span>
+        <h3>Machine Learning with Scikit-learn</h3>
+        <p>Training and evaluating your first classical ML models on real data.</p>
+      </div>
+      <div class="hl-card">
+        <span class="hl-tag">DEEP LEARNING</span>
+        <h3>Intro to Deep Learning</h3>
+        <p>A hands-on first look at neural networks using TensorFlow/PyTorch.</p>
+      </div>
+      <div class="hl-card">
+        <span class="hl-tag">PRACTICE</span>
+        <h3>Hands-on AI/ML Sessions</h3>
+        <p>Guided lab time every day to write, run, and debug your own code.</p>
+      </div>
+      <div class="hl-card project">
+        <span class="hl-tag">CLOSING DEMO</span>
+        <h3>Mini AI/ML Project — Robot Walk</h3>
+        <p>The course closes with a live demonstration of a Robot Walk project, bringing together everything learned across the five days into one working example.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="schedule" id="schedule">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="sq"></span>course dates</span>
+      <h2>Five days, one session a day</h2>
+      <p>22–26 October, 2026 · 11:00 AM – 2:00 PM · Online</p>
+    </div>
+    <div class="days reveal-stagger reveal">
+      <div class="day"><span class="idx">DAY 01</span><div class="date">22 Oct</div><div class="dow">Thursday</div><div class="time">11:00 AM – 2:00 PM</div></div>
+      <div class="day"><span class="idx">DAY 02</span><div class="date">23 Oct</div><div class="dow">Friday</div><div class="time">11:00 AM – 2:00 PM</div></div>
+      <div class="day"><span class="idx">DAY 03</span><div class="date">24 Oct</div><div class="dow">Saturday</div><div class="time">11:00 AM – 2:00 PM</div></div>
+      <div class="day"><span class="idx">DAY 04</span><div class="date">25 Oct</div><div class="dow">Sunday</div><div class="time">11:00 AM – 2:00 PM</div></div>
+      <div class="day"><span class="idx">DAY 05</span><div class="date">26 Oct</div><div class="dow">Monday</div><div class="time">11:00 AM – 2:00 PM</div></div>
+    </div>
+    <div class="sched-foot">
+      <span>📍 <b>Venue:</b> Dept. of CSE, NIT Agartala</span>
+      <span>💻 <b>Mode:</b> Online</span>
+    </div>
+  </div>
+</section>
+
+<section id="attend">
+  <div class="wrap attend-grid">
+    <div class="reveal">
+      <span class="eyebrow"><span class="sq"></span>who can attend</span>
+      <h2 style="font-size:clamp(26px,3vw,34px); margin-top:14px; font-weight:800;">Open to anyone curious about AI/ML</h2>
+      <div class="aud-list" style="margin-top:26px;">
+        <div class="aud-item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.1 2.7 2 6 2s6-.9 6-2v-5"/></svg></span>B.Tech Students</div>
+        <div class="aud-item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.1 2.7 2 6 2s6-.9 6-2v-5"/></svg></span>M.Tech Students</div>
+        <div class="aud-item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.1 2.7 2 6 2s6-.9 6-2v-5"/></svg></span>Ph.D. Students</div>
+        <div class="aud-item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></span>Faculty Members</div>
+        <div class="aud-item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>Researchers</div>
+        <div class="aud-item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></span>AI/ML Enthusiasts</div>
+      </div>
+    </div>
+    <div class="prereq-box reveal">
+      <span class="eyebrow">prerequisites</span>
+      <h3>You don't need to know Python yet.</h3>
+      <p>No prior Python or AI/ML experience is required to join this course.</p>
+      <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Beginner friendly, start from scratch</div>
+      <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Daily hands-on programming sessions</div>
+      <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Ends with a live project demo</div>
+    </div>
+  </div>
+</section>
+
+<section class="ledby" id="ledby">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="sq"></span>led by</span>
+      <h2>Guided by the MIDC Lab team</h2>
+      <p>Sessions are organized and led by the Machine Intelligence and Distributed Computing Lab, Dept. of CSE, NIT Agartala.</p>
+    </div>
+    <div class="led-grid reveal-stagger reveal">
+      <div class="led-card">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6 6 1-4.5 4.5L18 20l-6-3-6 3 1.5-6.5L3 9l6-1z"/></svg></span>
+        <h3>Research-backed teaching</h3>
+        <p>Curriculum shaped by MIDC Lab's ongoing work in machine intelligence and distributed computing.</p>
+      </div>
+      <div class="led-card">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></span>
+        <h3>Small-batch guidance</h3>
+        <p>Hands-on lab time each day, built for active questions and live debugging support.</p>
+      </div>
+      <div class="led-card">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="14" height="12" rx="2"/><path d="M16 11l6-3v10l-6-3"/></svg></span>
+        <h3>Project-first approach</h3>
+        <p>Concepts are reinforced through code every day, building up to the closing Robot Walk demo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="sq"></span>faq</span>
+      <h2>Good to know</h2>
+    </div>
+    <div class="faq reveal">
+      <div class="faq-item">
+        <div class="faq-q">Do I need prior Python or AI/ML experience?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+        <div class="faq-a"><p>No — the course is designed for complete beginners. No prior Python or AI/ML experience is required.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Who is this course for?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+        <div class="faq-a"><p>B.Tech, M.Tech and Ph.D. students, faculty members, researchers, and anyone curious about AI/ML.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What's the mode and schedule?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+        <div class="faq-a"><p>Fully online, over 5 consecutive days (22–26 Oct, 2026), 11:00 AM – 2:00 PM daily.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What will I walk away with?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+        <div class="faq-a"><p>Hands-on experience with Python, NumPy, Pandas, Matplotlib, Scikit-learn and a first look at deep learning — plus a live mini AI/ML project demonstration (Robot Walk).</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Who's organizing the course?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+        <div class="faq-a"><p>MIDC Lab (Machine Intelligence and Distributed Computing Lab), Department of Computer Science &amp; Engineering, NIT Agartala.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="register" id="register">
+  <div class="wrap">
+    <div class="register-card reveal">
+      <span class="eyebrow"><span class="sq"></span>organized by MIDC Lab</span>
+      <h2 style="margin-top:14px;">Ready to start your AI/ML journey?</h2>
+      <p>Seats are limited for this 5-day online crash course. Reach out through your department coordinator or the MIDC Lab to register your interest.</p>
+      <div class="register-actions">
+        <a href="#top" class="btn-primary">Register Interest
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="org-strip">
+        <span><b>MIDC Lab</b> · Machine Intelligence &amp; Distributed Computing</span>
+        <span><b>Dept.</b> Computer Science &amp; Engineering</span>
+        <span><b>Institute</b> NIT Agartala</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-row">
+    <p>© 2026 MIDC Lab · NIT Agartala</p>
+    <p>Python Programming for AI/ML — 5-Day Crash Course</p>
+  </div>
+</footer>
+
+<script>
+  /* ---- Terminal typing ---- */
+  const lines = [
+    { t:"# MIDC Lab presents", cls:"cm" },
+    { t:"", br:true },
+    { t:"import numpy, pandas, sklearn", cls:"c1" },
+    { t:"import tensorflow as tf", cls:"c1" },
+    { t:"", br:true },
+    { t:"course = {", cls:"" },
+    { t:'    "title": "Python for AI/ML",', cls:"c2" },
+    { t:'    "duration": "5 Days",', cls:"c2" },
+    { t:'    "mode": "Online",', cls:"c2" },
+    { t:'    "prereq": "None"', cls:"c2" },
+    { t:"}", cls:"" },
+    { t:"", br:true },
+    { t:"def register():", cls:"c1" },
+    { t:'    return "See you there 🚀"', cls:"c3" },
+    { t:"", br:true },
+    { t:"register()", cls:"" },
+  ];
+  const el = document.getElementById('termBody');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function renderStatic(){
+    el.innerHTML = lines.map(l => l.br ? '<br>' : `<div class="${l.cls||''}">${l.t}</div>`).join('') + '<span class="cursor"></span>';
+  }
+  async function typeOut(){
+    for(const line of lines){
+      if(line.br){ el.innerHTML += '<br>'; continue; }
+      const div = document.createElement('div');
+      div.className = line.cls || '';
+      el.appendChild(div);
+      for(let i=0;i<line.t.length;i++){
+        div.textContent += line.t[i];
+        await new Promise(r => setTimeout(r, 10));
+      }
+      await new Promise(r => setTimeout(r, 55));
+    }
+    const cur = document.createElement('span');
+    cur.className = 'cursor';
+    el.appendChild(cur);
+  }
+  if(reduceMotion){ renderStatic(); } else { typeOut(); }
+
+  /* ---- Ticker ---- */
+  const tickerItems = [
+    "🚀 5-Day Crash Course on <b>Python for AI/ML</b>",
+    "📅 22–26 Oct 2026",
+    "💻 100% Online",
+    "🎓 No experience needed",
+    "🔥 Limited seats — Register now →"
+  ];
+  const track = document.getElementById('tickerTrack');
+  const seq = tickerItems.map(t => `<span>${t}</span>`).join('');
+  track.innerHTML = seq + seq;
+
+  /* ---- Reveal on scroll ---- */
+  const revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && !reduceMotion){
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){ entry.target.classList.add('in'); io.unobserve(entry.target); }
+      });
+    }, { threshold:.15 });
+    revealEls.forEach(elm => io.observe(elm));
+  } else {
+    revealEls.forEach(elm => elm.classList.add('in'));
+  }
+
+  /* ---- Nav scroll state ---- */
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', ()=>{
+    header.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  /* ---- FAQ accordion ---- */
+  document.querySelectorAll('.faq-item').forEach(item=>{
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', ()=>{
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(o=>{
+        if(o!==item){ o.classList.remove('open'); o.querySelector('.faq-a').style.maxHeight = null; }
+      });
+      if(isOpen){ item.classList.remove('open'); a.style.maxHeight = null; }
+      else{ item.classList.add('open'); a.style.maxHeight = a.scrollHeight + 'px'; }
+    });
+  });
+</script>
+
+</body>
+</html>
