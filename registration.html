@@ -25,7 +25,7 @@
 
     <section class="intro">
       <h1>Registration Fee Details</h1>
-      <p>Review the applicable fee category, complete payment, then proceed to the Google registration form with your details and payment receipt.</p>
+      <p>Select your applicable fee category first. Payment details and a demo QR code will appear below, then use the Google Form to submit your transaction ID and receipt.</p>
     </section>
 
     <section class="layout" aria-label="Registration fee options">
@@ -34,9 +34,9 @@
         <h2>Early Bird / Regular Fee</h2>
         <div class="deadline">On or before July 25, 2026</div>
         <div class="prices">
-          <div class="price-row"><strong>UG (Undergraduate)<br>Students</strong><span class="price">₹199</span></div>
-          <div class="price-row"><strong>PG &amp; PhD Scholars</strong><span class="price">₹399</span></div>
-          <div class="price-row"><strong>Faculty &amp; Industry</strong><span class="price">₹699</span></div>
+          <button class="price-row fee-option" type="button" data-category="UG (Undergraduate) Students" data-plan="Early Bird / Regular Fee" data-amount="₹199"><strong>UG (Undergraduate)<br>Students</strong><span class="price">₹199</span></button>
+          <button class="price-row fee-option" type="button" data-category="PG & PhD Scholars" data-plan="Early Bird / Regular Fee" data-amount="₹399"><strong>PG &amp; PhD Scholars</strong><span class="price">₹399</span></button>
+          <button class="price-row fee-option" type="button" data-category="Faculty & Industry" data-plan="Early Bird / Regular Fee" data-amount="₹699"><strong>Faculty &amp; Industry</strong><span class="price">₹699</span></button>
         </div>
       </article>
 
@@ -45,24 +45,56 @@
         <h2>Late Registration Fee</h2>
         <div class="deadline">After July 25, 2026</div>
         <div class="prices">
-          <div class="price-row"><strong>UG (Undergraduate)<br>Students</strong><span class="price">₹299</span></div>
-          <div class="price-row"><strong>PG &amp; PhD Scholars</strong><span class="price">₹599</span></div>
-          <div class="price-row"><strong>Faculty &amp; Industry</strong><span class="price">₹999</span></div>
+          <button class="price-row fee-option" type="button" data-category="UG (Undergraduate) Students" data-plan="Late Registration Fee" data-amount="₹299"><strong>UG (Undergraduate)<br>Students</strong><span class="price">₹299</span></button>
+          <button class="price-row fee-option" type="button" data-category="PG & PhD Scholars" data-plan="Late Registration Fee" data-amount="₹599"><strong>PG &amp; PhD Scholars</strong><span class="price">₹599</span></button>
+          <button class="price-row fee-option" type="button" data-category="Faculty & Industry" data-plan="Late Registration Fee" data-amount="₹999"><strong>Faculty &amp; Industry</strong><span class="price">₹999</span></button>
         </div>
       </article>
 
       <article class="form-card">
         <span class="doc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8M8 9h2"/></svg></span>
-        <h2>Proceed to<br>Google Form</h2>
-        <p>After completing your payment, click below to open the Google registration form and submit your details + payment receipt.</p>
+        <h2>Select fee,<br>then pay</h2>
+        <p>Choose a fee category from the cards. After payment details appear, complete payment and submit your transaction ID in the Google Form.</p>
         <div class="steps">
-          <div class="step"><span class="check">✓</span>Fill in your personal details</div>
-          <div class="step"><span class="check">✓</span>Upload transaction screenshot</div>
-          <div class="step"><span class="check">✓</span>Confirmation within 2-3 business days</div>
+          <div class="step"><span class="check">✓</span>Select your fee category</div>
+          <div class="step"><span class="check">✓</span>Pay using account details or QR</div>
+          <div class="step"><span class="check">✓</span>Submit transaction ID in the form</div>
         </div>
-        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdt6fKcNe_cyWg1vuabXlEBX9YUNUac761BpXtpaPyxwopEeQ/viewform?usp=publish-editor" target="_blank" rel="noopener">Open Google Form ›</a>
-        <div class="note">Complete payment before filling the form</div>
+        <span class="btn btn-hint">Select a fee above first</span>
+        <div class="note">Google Form opens after you review payment details</div>
       </article>
+    </section>
+
+    <section class="payment-details" id="paymentDetails" hidden>
+      <div class="payment-card">
+        <div class="payment-copy">
+          <span class="mini-label">Demo payment details</span>
+          <h2>Pay <span id="selectedAmount">₹199</span> for <span id="selectedCategory">UG (Undergraduate) Students</span></h2>
+          <p class="selected-plan" id="selectedPlan">Early Bird / Regular Fee</p>
+          <div class="account-grid">
+            <div><span>Account Name</span><strong>MIDC Lab Demo Account</strong></div>
+            <div><span>Bank Name</span><strong>NIT Agartala Demo Bank</strong></div>
+            <div><span>Account Number</span><strong>123456789012</strong></div>
+            <div><span>IFSC Code</span><strong>DEMO0001234</strong></div>
+            <div><span>UPI ID</span><strong>midclabdemo@upi</strong></div>
+            <div><span>Payment Note</span><strong>PYAI-2026 + Your Name</strong></div>
+          </div>
+          <p class="payment-note">After payment, copy your transaction ID or UTR number and upload the receipt screenshot in the Google Form.</p>
+          <a class="btn form-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdt6fKcNe_cyWg1vuabXlEBX9YUNUac761BpXtpaPyxwopEeQ/viewform?usp=publish-editor" target="_blank" rel="noopener">Open Google Form ›</a>
+        </div>
+        <div class="qr-panel" aria-label="Demo QR code for payment">
+          <div class="qr-code" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <strong>Scan Demo QR</strong>
+          <p>Demo only - replace these details with the official payment account before publishing.</p>
+        </div>
+      </div>
     </section>
 
     <section class="support">
@@ -77,5 +109,6 @@
       </div>
     </section>
   </main>
+  <script src="assets/js/registration.js"></script>
 </body>
 </html>
